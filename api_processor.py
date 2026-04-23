@@ -1,8 +1,7 @@
-username = input("Enter GitHub username: ")
 import requests
 import json
 
-username = "kavalignanesh"
+username = input("Enter GitHub username: ")
 url = f"https://api.github.com/users/{username}"
 
 try:
@@ -21,7 +20,8 @@ try:
     with open("output.json", "w") as file:
         json.dump(result, file, indent=4)
 
+    print(f"Fetched data for {username}")
     print("Data saved successfully 🚀")
-print(f"Fetched data for {username}")
+
 except Exception as e:
     print("Error:", e)
