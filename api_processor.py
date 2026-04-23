@@ -22,6 +22,6 @@ try:
         json.dump(result, file, indent=4)
 
     print("Data saved successfully 🚀")
-
+print(f"Fetched data for {username}")
 except Exception as e:
     print("Error:", e)
