@@ -1,3 +1,4 @@
+username = input("Enter GitHub username: ")
 import requests
 import json
 
