@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from pathlib import Path
 from urllib.parse import quote
@@ -16,8 +17,8 @@ def fetch_profile(username: str, *, timeout: float = 10.0) -> dict[str, object]:
     username = username.strip()
     if not username or any(character.isspace() for character in username) or "/" in username:
         raise ValueError("enter one GitHub username without spaces or slashes")
-    if timeout <= 0:
-        raise ValueError("timeout must be greater than zero")
+    if not math.isfinite(timeout) or timeout <= 0:
+        raise ValueError("timeout must be a finite number greater than zero")
 
     url = f"https://api.github.com/users/{quote(username, safe='')}"
     response = requests.get(
