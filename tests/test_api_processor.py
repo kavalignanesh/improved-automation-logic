@@ -39,6 +39,13 @@ class FetchProfileTests(unittest.TestCase):
                 api_processor.fetch_profile("octocat", timeout=0)
         get.assert_not_called()
 
+    def test_rejects_non_finite_timeouts_before_network_call(self):
+        with patch("api_processor.requests.get") as get:
+            for timeout in (float("nan"), float("inf"), float("-inf")):
+                with self.subTest(timeout=timeout), self.assertRaises(ValueError):
+                    api_processor.fetch_profile("octocat", timeout=timeout)
+        get.assert_not_called()
+
     @patch("api_processor.requests.get")
     def test_rejects_an_unexpected_api_response(self, get):
         response = Mock()
